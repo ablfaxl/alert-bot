@@ -1,0 +1,11 @@
+[Unit]
+Description=Send Production Report Every Day at 10 AM
+
+[Timer]
+OnCalendar=*-*-* 10:00:00 Asia/Tehran
+Persistent=true
+AccuracySec=1s
+Unit=production-daily-report.service
+
+[Install]
+WantedBy=timers.target

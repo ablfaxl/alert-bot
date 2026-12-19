@@ -1,0 +1,15 @@
+[Unit]
+Description=Production Daily Health and Backup Report
+Wants=network-online.target
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 /root/scripts/daily-report.py
+TimeoutStartSec=300
+UMask=0077
+
+StandardOutput=journal
+StandardError=journal

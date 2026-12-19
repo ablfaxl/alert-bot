@@ -146,3 +146,75 @@ delivery is retried.
 
 - Website: https://ablfaxl.ir
 - GitHub: https://github.com/ablfaxl
+
+## Daily Production Health Report
+
+Alert Bot includes an optional scheduled infrastructure
+report delivered directly to Bale every morning.
+
+### Report Features
+
+- CPU, RAM and disk utilization
+- Server uptime and load average
+- Docker container health and availability
+- HTTP and HTTPS availability checks
+- Successful backup jobs in the last 24 hours
+- Failed backup jobs in the last 24 hours
+- Last backup execution result
+- Next scheduled backup
+- Production infrastructure summary
+
+### Installation
+
+The notification gateway must already be running.
+
+    sudo bash install-report.sh
+
+The default schedule is 10:00 AM, Asia/Tehran.
+
+### Manual Execution
+
+    sudo systemctl start production-daily-report.service
+
+### Schedule Status
+
+    systemctl list-timers production-daily-report.timer
+
+### Report Logs
+
+    journalctl -u production-daily-report.service -n 100
+
+### Change Schedule
+
+Edit the timer configuration:
+
+    sudo systemctl edit --full production-daily-report.timer
+
+Then reload the configuration:
+
+    sudo systemctl daemon-reload
+    sudo systemctl restart production-daily-report.timer
+
+### Uninstall Daily Reports
+
+    sudo systemctl disable --now production-daily-report.timer
+
+### Customization
+
+Edit scripts/daily-report.py to configure:
+
+- Expected Docker container names
+- Domain health check endpoints
+- Backup systemd service and timer names
+- Server name and timezone
+
+Run install-report.sh again after updating the configuration.
+
+The default report configuration targets the author's
+production infrastructure and should be customized for
+other environments.
+
+Backup results are based on systemd execution records.
+Successful jobs do not guarantee backup integrity or
+successful restoration.
+
