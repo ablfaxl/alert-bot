@@ -1,0 +1,57 @@
+services:
+  bale-alerts:
+    image: python:3.12-slim
+    container_name: monitoring-bale-alerts-1
+    restart: unless-stopped
+    init: true
+
+    working_dir: /app
+    command: ["python", "-u", "/app/app.py"]
+
+    env_file:
+      - .env
+
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+
+    volumes:
+      - ./app.py:/app/app.py:ro
+
+    networks:
+      - monitoring_internal
+      - default
+
+    user: "65534:65534"
+    read_only: true
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    mem_limit: 128m
+    cpus: 0.25
+    pids_limit: 64
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  monitoring_internal:
+    external: true
+  default:
+    driver: bridge
