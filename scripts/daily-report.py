@@ -81,11 +81,11 @@ lines.extend([
 
 groups = {
     "ARTA SYSTEM": [
-        "production-api-1",
+        "arta-api",
         "production-landing-1",
-        "production-bale-bot-1",
-        "production-postgres-1",
-        "production-rustfs-1",
+        "arta-bale-bot",
+        "arta-postgres",
+        "arta-rustfs",
         "production-turbo-cache-1"
     ],
     "ABLFAXL WEB": [
